@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Productivity Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    #tasks ul {
+      list-style: none;
+      padding: 0;
+    }
+    #tasks li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+    }
+    #tasks button {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    canvas {
+      width: 100%;
+      height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <header>📊 Productivity Dashboard</header>
+
+  <div class="container">
+    <!-- Time & Weather -->
+    <div class="card">
+      <h2>Time & Weather</h2>
+      <p><strong>Time:</strong> <span id="time"></span></p>
+      <p><strong>Weather:</strong> ☀️ 28°C (Sample Data)</p>
+    </div>
+
+    <!-- Tasks -->
+    <div class="card" id="tasks">
+      <h2>Tasks</h2>
+      <input type="text" id="taskInput" placeholder="Add new task" />
+      <button onclick="addTask()">Add</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <!-- Chart -->
+    <div class="card">
+      <h2>Weekly Progress</h2>
+      <canvas id="myChart"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Update time every second
+    function updateTime() {
+      const now = new Date();
+      document.getElementById("time").innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Task Management
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const task = input.value.trim();
+      if (task) {
+        const li = document.createElement("li");
+        li.innerHTML = task + ' <button onclick="removeTask(this)">X</button>';
+        document.getElementById("taskList").appendChild(li);
+        input.value = "";
+      }
+    }
+    function removeTask(button) {
+      button.parentElement.remove();
+    }
+
+    // Chart.js Example
+    const ctx = document.getElementById('myChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Tasks Completed',
+          data: [3, 2, 4, 5, 6, 1, 0],
+          backgroundColor: '#4CAF50'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>
